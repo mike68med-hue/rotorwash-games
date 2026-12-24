@@ -406,5 +406,39 @@
   </div>
 </footer>
 
+<script>
+/* Visitors who tap an ad inside our iPhone games (?from=<game>-ios) see what works for them: the PC game, and our mobile games as iPhone games.
+   When a game is live on the App Store, put its number in APPS and its button becomes a real App Store link. */
+(function () {
+  let ios = /[?&]from=[a-z-]+-ios(&|$)/.test(location.search);
+  try { if (ios) sessionStorage.setItem('ios', '1'); else ios = sessionStorage.getItem('ios') === '1'; } catch (e) {}
+  if (!ios) return;
+  const APPS = { 'Simple Heli': '', 'Simple Gem Match': '', 'Simple Block Drop': '', 'Simple Chess': '', 'Simple Tic Tac Toe': '' };
+  document.querySelectorAll('#games article.game').forEach(card => {
+    const name = card.querySelector('h3').textContent.trim();
+    if (name === 'Road Battle- City Streets') return;
+    if (!(name in APPS)) { card.remove(); return; }
+    card.querySelectorAll('.tags li').forEach(li => { if (li.textContent === 'Android') li.textContent = 'iPhone and iPad'; else if (/^New: version/.test(li.textContent)) li.remove(); });
+    const id = APPS[name], b = document.createElement(id ? 'a' : 'span');
+    b.className = 'badge'; if (id) { b.href = 'https://apps.apple.com/app/id' + id; b.rel = 'noopener'; }
+    b.innerHTML = '<span class="tri"></span><span><small>' + (id ? 'Get it on the' : 'Coming soon to') + '</small>' + (id ? 'App Store' : 'iPhone and iPad') + '</span>';
+    card.querySelector('.badge').replaceWith(b);
+    card.querySelectorAll('p').forEach(p => { p.innerHTML = p.innerHTML.replace(', and cloud save through Google Play Games', '').replace('New in 1.6:', 'Also:'); });
+    if (name === 'Simple Heli') {
+      card.querySelectorAll('p').forEach(p => {
+        if (/^Bonus Breaks/.test(p.textContent.trim())) p.remove();
+        else if (/^New in 1\.8/.test(p.textContent.trim())) p.innerHTML = '<strong>Sky Raid</strong> every 3rd level: top-down missions with air battles, convoys to stop, crews to rescue and bosses to beat. Prefer to just fly? Turn it off in Settings.';
+      });
+      const img = card.querySelector('img[src$="shot-3.jpg"]'); if (img) { img.parentElement.style.gridTemplateColumns = 'repeat(2,1fr)'; img.remove(); }
+    }
+  });
+  const hero = document.querySelector('header.hero p'); if (hero) hero.textContent = 'Fun games you can pick up anytime: simple mobile games, and Road Battle- City Streets for Windows PC: online car combat with your friends, out now on the Microsoft Store and the Epic Games Store.';
+  document.querySelectorAll('#about p').forEach(p => {
+    if (/^Rotorwash Games is an independent/.test(p.textContent)) p.textContent = 'Rotorwash Games is an independent game studio making Road Battle- City Streets for Windows PC and straightforward games for your phone.';
+    p.innerHTML = p.innerHTML.replace('Small banner ads from Google AdMob help keep our games free.', 'Small ads help keep our games free.');
+  });
+})();
+</script>
+
 </body>
 </html>
