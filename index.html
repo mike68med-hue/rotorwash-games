@@ -292,15 +292,15 @@
     <div class="icon"><svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="108" height="108" fill="#B8432F"/><circle cx="74" cy="64" r="15" fill="#F6B27A"/><g transform="matrix(-0.12 0 0 0.12 84.1 25.2)" fill="#140608"><path d="M82,300 C66,288 68,262 92,250 L132,232 L165,212 L205,207 L214,192 L296,189 L318,204 L340,210 L432,222 L450,166 L470,163 L468,232 L452,244 L342,248 L316,264 L306,298 L112,306 Z"/><path d="M424,246 L478,240 L480,247 L426,252 Z"/><path d="M24,169 L250,164 L478,169 L478,176 L250,180 L24,176 Z"/><path d="M240,158 h20 v12 h-20 Z M245,168 h10 v24 h-10 Z"/><path d="M150,302 L150,316 L170,316 L176,302 Z M148,318 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/><path d="M456,168 h6 v60 h-6 Z M429,195 h60 v6 h-60 Z"/></g></svg></div>
     <div>
       <h3>Simple Heli</h3>
-      <ul class="tags"><li style="background:var(--ember);color:#fff">New: version 1.12</li><li>Arcade</li><li>Flying</li><li>Offline</li><li>No pop-up ads</li><li>Android</li></ul>
+      <ul class="tags"><li style="background:var(--ember);color:#fff">New: Sky Raider</li><li>Arcade</li><li>Flying</li><li>Offline</li><li>No pop-up ads</li><li>Android</li></ul>
       <p><strong>Hold to fly, let go to drop.</strong> Guide your helicopter from sunset into the starry night while your gun fires on its own at targets, stars and rocks. Skim the ground for close-call bonuses, grab coins, magnets, shields and turbo boosts, and see how far you can go.</p>
       <p>Missions and pilot ranks, 8 helicopters and 5 smoke trails to unlock in the hangar, a 7-day daily reward and a Daily Flight for bonus coins. Pause any time to save and quit, and a gold line shows your best distance. Prefer buttons? Classic controls are in Settings.</p>
-      <p><strong>New in 1.12: a bigger Sky Raid.</strong> Every 3rd level is a top-down mission: drag to fly while your gun fires on its own. Win air battles, stop convoys, rescue people and take on three bosses across six maps, then collect coins plus a Magnet or Shield. Prefer to just fly? Turn Sky Raid off in Settings.</p>
+      <p><strong>New in 1.14: Sky Raider, a second game inside Simple Heli.</strong> Choose your game when you open the app. In Sky Raider you fly combat missions along a map: air battles, convoys, rescues, base attacks, minefields and escorts. Beat a giant boss on each of 16 maps, then keep going on new maps that never end. Unlock 8 guns and 4 specials, and upgrade them in the Armory. The classic game still has its Sky Raid bonus every 3rd level, and you can turn it off in Settings.</p>
       <p>Spend coins on Hangar upgrades (armor, gun, magnet, turbo, lucky coins), pick up homing missiles and Double Coins in flight, and buy a Shield or a 50 km head start before take-off. A <strong>weekly leaderboard</strong> pays the top 3 coins and boosts, and the pause screen shows your rank.</p>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px">
-        <img src="store/heli/shot-1.jpg" alt="Mission complete: the helicopter flies through a coin arc at sunset" loading="lazy" style="width:100%;border-radius:8px;display:block">
-        <img src="store/heli/shot-2.jpg" alt="Reaching level 2 at dusk" loading="lazy" style="width:100%;border-radius:8px;display:block">
-        <img src="store/heli/shot-3.jpg" alt="Sky Raid: a boss fight against the War Gunship over the desert" loading="lazy" style="width:100%;border-radius:8px;display:block">
+        <img src="store/heli/shot-1.jpg" alt="The first screen: choose Simple Heli or Sky Raider" loading="lazy" style="width:100%;border-radius:8px;display:block">
+        <img src="store/heli/shot-2.jpg" alt="Sky Raider: attacking an enemy base on Volcano Island" loading="lazy" style="width:100%;border-radius:8px;display:block">
+        <img src="store/heli/shot-3.jpg" alt="Sky Raider: the Battleship boss on Blue Ocean" loading="lazy" style="width:100%;border-radius:8px;display:block">
       </div>
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.mike68med.simpleheli" target="_blank" rel="noopener"><span class="tri"></span><span><small>Get it on</small>Google Play</span></a>
       <span class="badge ios-soon" style="opacity:.92"><span class="tri"></span><span><small>Coming soon to</small>iPhone and iPad</span></span>
@@ -441,7 +441,7 @@
     if (name === 'Simple Heli') {
       card.querySelectorAll('p').forEach(p => {
         if (/^Spend coins on Hangar upgrades/.test(p.textContent.trim())) p.remove();
-        else if (/^New in 1\.12/.test(p.textContent.trim())) p.innerHTML = '<strong>Sky Raid</strong> every 3rd level: top-down missions with air battles, convoys to stop, crews to rescue and bosses to beat. Prefer to just fly? Turn it off in Settings.';
+        else if (/^New in 1\.14/.test(p.textContent.trim())) p.innerHTML = '<strong>Sky Raid</strong> every 3rd level: top-down missions with air battles, convoys to stop, crews to rescue and bosses to beat. Prefer to just fly? Turn it off in Settings.';
       });
     }
   });
